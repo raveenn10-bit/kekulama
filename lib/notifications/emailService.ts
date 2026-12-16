@@ -353,7 +353,7 @@ export function getGuestEmailHtml(payload: EmailNotificationPayload): string {
                 </tr>
                 <tr>
                   <td style="color: #6c7c72;">Check-in / Check-out:</td>
-                  <td style="font-weight: 500; color: #1a2e22;">Check-in: 2:00 PM · Check-out: 11:00 AM</td>
+                  <td style="font-weight: 500; color: #1a2e22;">Check-in: 3:30 PM · Check-out: 9:30 AM</td>
                 </tr>
                 <tr>
                   <td style="color: #6c7c72;">Current Status:</td>

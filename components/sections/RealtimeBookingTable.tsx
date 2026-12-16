@@ -365,7 +365,7 @@ export default function RealtimeBookingTable() {
                   {totalPrice}
                 </span>
                 <span className="font-body text-xs text-sage-600 font-light">
-                  {currentPkg.timing ? `· ${currentPkg.timing}` : "· Check-in from 2:00 PM"}
+                  {currentPkg.timing ? `· ${currentPkg.timing}` : "· Check-in from 3:30 PM"}
                 </span>
               </div>
             </div>

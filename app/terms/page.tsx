@@ -95,7 +95,7 @@ export default function TermsOfServicePage() {
                   <Clock size={15} className="text-mint-600" />
                   <span>Check-In</span>
                 </div>
-                <div className="text-base sm:text-lg font-display text-forest">From 2:00 PM</div>
+                <div className="text-base sm:text-lg font-display text-forest">From 3:30 PM</div>
                 <p className="text-xs text-sage-600 mt-1">
                   Early arrival is subject to cabana availability and prior coordination with our host.
                 </p>
@@ -106,7 +106,7 @@ export default function TermsOfServicePage() {
                   <Clock size={15} className="text-mint-600" />
                   <span>Check-Out</span>
                 </div>
-                <div className="text-base sm:text-lg font-display text-forest">Until 11:00 AM</div>
+                <div className="text-base sm:text-lg font-display text-forest">By 9:30 AM</div>
                 <p className="text-xs text-sage-600 mt-1">
                   Late checkout requires prior management approval to allow for thorough housekeeping.
                 </p>

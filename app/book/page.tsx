@@ -61,7 +61,7 @@ const PACKAGE_OPTIONS = [
   },
   {
     name: "Night Stay — A/C",
-    rateLkr: 9000,
+    rateLkr: 10000,
     tag: "Room Only",
     desc: "Overnight air-conditioned stay with hot shower, kitchenette, and smart amenities",
   },
@@ -75,13 +75,13 @@ const PACKAGE_OPTIONS = [
     name: "Day Out — A/C",
     rateLkr: 8000,
     tag: "Day Use",
-    desc: "Full daytime cabana access (10:00 AM - 5:00 PM) with A/C & smart TV",
+    desc: "Full daytime cabana access (9:00 AM - 3:00 PM) with A/C & smart TV",
   },
   {
     name: "Day Out — Non A/C",
-    rateLkr: 6000,
+    rateLkr: 7000,
     tag: "Day Retreat",
-    desc: "Day room access, verandah views, tea garden strolls, and kitchenette use",
+    desc: "Private day access (9:00 AM - 3:00 PM), verandah views, tea garden strolls, and kitchenette use",
   },
 ];
 
@@ -486,7 +486,7 @@ function DirectBookingContent() {
                     onChange={(e) => setCheckIn(e.target.value)}
                     className="w-full px-4 py-2.5 bg-black/40 border border-white/20 rounded-xl text-xs text-white focus:outline-none focus:ring-2 focus:ring-mint-400"
                   />
-                  <span className="text-[10px] text-white/50 mt-1 block">Check-in from 2:00 PM</span>
+                  <span className="text-[10px] text-white/50 mt-1 block">Check-in from 3:30 PM</span>
                 </div>
 
                 <div>
@@ -500,7 +500,7 @@ function DirectBookingContent() {
                     onChange={(e) => setCheckOut(e.target.value)}
                     className="w-full px-4 py-2.5 bg-black/40 border border-white/20 rounded-xl text-xs text-white focus:outline-none focus:ring-2 focus:ring-mint-400"
                   />
-                  <span className="text-[10px] text-white/50 mt-1 block">Check-out by 11:00 AM</span>
+                  <span className="text-[10px] text-white/50 mt-1 block">Check-out by 9:30 AM</span>
                 </div>
               </div>
 
@@ -936,11 +936,11 @@ function DirectBookingContent() {
                   </div>
                   <div>
                     <span className="text-white/50 block">Check-in:</span>
-                    <strong className="text-white">{checkIn} (from 2:00 PM)</strong>
+                    <strong className="text-white">{checkIn} (from 3:30 PM)</strong>
                   </div>
                   <div>
                     <span className="text-white/50 block">Check-out:</span>
-                    <strong className="text-white">{checkOut} (until 11:00 AM)</strong>
+                    <strong className="text-white">{checkOut} (by 9:30 AM)</strong>
                   </div>
                   <div>
                     <span className="text-white/50 block">Duration & Guests:</span>

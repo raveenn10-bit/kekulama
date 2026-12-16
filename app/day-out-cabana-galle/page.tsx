@@ -6,7 +6,7 @@ const url = "https://www.kekulamaecocabanagalle.com/day-out-cabana-galle";
 export const metadata: Metadata = {
   title: "Day Out Cabana Galle for Couples | Private A/C Escape",
   description:
-    "Private couple day-out cabana in Galle from LKR 6,000; A/C couple escape LKR 8,000. Tea-garden views, kitchenette, Wi-Fi and direct booking.",
+    "Private couple day-out cabana in Galle from LKR 7,000; A/C couple escape LKR 8,000. Available from 9:00 AM to 3:00 PM with tea-garden views and direct booking.",
   keywords: [
     "day out cabana galle",
     "couple day out galle",
@@ -31,7 +31,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Day Out Cabana Galle for Couples | Kekulama",
-    description: "Private day-out packages in Galle from LKR 6,000 with A/C option at LKR 8,000.",
+    description: "Private day-out packages in Galle from LKR 7,000 with A/C option at LKR 8,000, available 9:00 AM–3:00 PM.",
     images: ["/images/couple-day-escape.webp"],
   },
 };
@@ -39,7 +39,7 @@ export const metadata: Metadata = {
 const faqs: SeoFaq[] = [
   {
     question: "How much is a couple day out at Kekulama?",
-    answer: "The Non-A/C Day Out is LKR 6,000. The private A/C Couple Day Escape is LKR 8,000 and includes the cabana's smart amenities, tea and coffee, and garden relaxation areas.",
+    answer: "The Non-A/C Day Out is LKR 7,000 and the private A/C Couple Day Escape is LKR 8,000. Both run from 9:00 AM to 3:00 PM and include private cabana access.",
   },
   {
     question: "What facilities are included in the A/C day-out package?",
@@ -71,7 +71,7 @@ const jsonLd = {
       "@type": "OfferCatalog",
       name: "Kekulama Day Out Packages",
       itemListElement: [
-        { "@type": "Offer", name: "Day Out Non-A/C", price: "6000", priceCurrency: "LKR", availability: "https://schema.org/InStock", url },
+        { "@type": "Offer", name: "Day Out Non-A/C", price: "7000", priceCurrency: "LKR", availability: "https://schema.org/InStock", url },
         { "@type": "Offer", name: "Couple Day Escape A/C", price: "8000", priceCurrency: "LKR", availability: "https://schema.org/InStock", url },
       ],
     },
@@ -106,14 +106,14 @@ export default function DayOutCabanaGallePage() {
         heroAlt="Private couple day-out tea setting in the garden at Kekulama Eco Cabana Galle"
         packageName="Couple Day Escape"
         price="8,000"
-        priceNote="Private A/C day package; Non-A/C option LKR 6,000"
+        priceNote="9:00 AM–3:00 PM; Non-A/C option LKR 7,000"
         bookingPackage="Couple Day Escape — A/C"
         features={["Private air-conditioned cabana for two", "Unlimited tea and coffee", "Starlink Wi-Fi, Smart TV and JBL audio", "Kitchenette and refrigerator", "Hot-water shower", "Complimentary M3 relaxation chair"]}
         highlights={[
           { title: "Easy access from the expressway", copy: "Kekulama is about two minutes from the Pinnaduwa Southern Expressway exit, making a private Galle day out simple to reach." },
           { title: "A real nature setting", copy: "Relax beside a working tea-garden landscape with birdsong, tropical greenery and a quiet verandah away from city traffic." },
           { title: "Comfort throughout the day", copy: "Use the A/C cabana, private bathroom, hot-water shower, kitchenette, refrigerator and entertainment facilities during your confirmed stay." },
-          { title: "Clear direct rates", copy: "Choose LKR 6,000 for Non-A/C Day Out or LKR 8,000 for the A/C Couple Day Escape, subject to date availability." },
+          { title: "Clear direct rates", copy: "Choose LKR 7,000 for Non-A/C Day Out or LKR 8,000 for the A/C Couple Day Escape, available from 9:00 AM to 3:00 PM subject to date availability." },
         ]}
         faqs={faqs}
         relatedHref="/honeymoon-cabana-galle"

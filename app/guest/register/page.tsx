@@ -307,11 +307,11 @@ function GuestRegistrationContent() {
             </div>
             <div className="flex justify-between">
               <span className="text-slate-400">Check-in:</span>
-              <span className="font-bold text-slate-800">{bookingData?.checkIn} (2:00 PM)</span>
+              <span className="font-bold text-slate-800">{bookingData?.checkIn} (3:30 PM)</span>
             </div>
             <div className="flex justify-between">
               <span className="text-slate-400">Check-out:</span>
-              <span className="font-bold text-slate-800">{bookingData?.checkOut} (10:00 AM)</span>
+              <span className="font-bold text-slate-800">{bookingData?.checkOut} (9:30 AM)</span>
             </div>
           </div>
 

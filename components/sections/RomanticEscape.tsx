@@ -46,7 +46,7 @@ const romanticPackages = [
     name: "Couple Day Escape",
     price: "8,000",
     unit: "day · A/C",
-    timing: "Flexible daytime stay",
+    timing: "9:00 AM – 3:00 PM",
     image: "/images/couple-day-escape.webp",
     imageAlt:
       "Couple Day Escape tea setting in the garden at Kekulama Eco Cabana",
@@ -63,9 +63,9 @@ const romanticPackages = [
   {
     eyebrow: "Romantic overnight experience",
     name: "Honeymoon Night Escape",
-    price: "9,000",
+    price: "10,000",
     unit: "night · A/C",
-    timing: "2:00 PM – 10:00 AM",
+    timing: "3:30 PM – 9:30 AM",
     image: "/images/honeymoon-night-escape.webp",
     imageAlt:
       "Warmly prepared A-frame loft bedroom for the Honeymoon Night Escape at Kekulama",
@@ -571,7 +571,7 @@ export default function RomanticEscape() {
                   {
                     icon: Moon,
                     label: "A/C Night Out",
-                    price: "LKR 9,000",
+                    price: "LKR 10,000",
                   },
                 ].map(({ icon: Icon, label, price }, index) => (
                   <motion.div

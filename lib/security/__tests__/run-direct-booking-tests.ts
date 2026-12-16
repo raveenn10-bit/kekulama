@@ -120,7 +120,7 @@ runTest("Canonical Pricing Engine - Computes authoritative rates resisting tampe
   assert.strictEqual(PACKAGE_RATES_LKR["Bed & Breakfast (B/B)"], 11000);
   assert.strictEqual(PACKAGE_RATES_LKR["Half Board (H/B)"], 13000);
   assert.strictEqual(PACKAGE_RATES_LKR["Full Board (F/B)"], 15000);
-  assert.strictEqual(PACKAGE_RATES_LKR["Night Stay — A/C"], 9000);
+  assert.strictEqual(PACKAGE_RATES_LKR["Night Stay — A/C"], 10000);
 
   // Compute 3 nights for Half Board
   const nights = 3;
@@ -141,8 +141,8 @@ runTest("Calendar Lock Date Range & Concurrency Keys", () => {
   const roomId = "cabana-01";
 
   // Derive nights
-  const start = new Date(`${startDate}T14:00:00+05:30`);
-  const end = new Date(`${endDate}T11:00:00+05:30`);
+  const start = new Date(`${startDate}T15:30:00+05:30`);
+  const end = new Date(`${endDate}T09:30:00+05:30`);
   const lockKeys: string[] = [];
 
   const current = new Date(start);
@@ -194,8 +194,8 @@ runTest("Email Template Architecture - Produces luxury branded HTML and text", (
   assert(guestHtml.includes("Jean-Luc Picard"), "Guest email must contain guest name");
   assert(guestHtml.includes("Full Board (F/B)"), "Guest email must contain package plan");
   assert(guestHtml.includes("Pinnaduwa, Galle"), "Guest email must contain resort location");
-  assert(guestHtml.includes("Check-in: 2:00 PM"), "Guest email must contain check-in time");
-  assert(guestHtml.includes("Check-out: 11:00 AM"), "Guest email must contain check-out time");
+  assert(guestHtml.includes("Check-in: 3:30 PM"), "Guest email must contain check-in time");
+  assert(guestHtml.includes("Check-out: 9:30 AM"), "Guest email must contain check-out time");
 });
 
 console.log(`\n=======================================================`);

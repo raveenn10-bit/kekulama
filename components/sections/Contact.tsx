@@ -72,7 +72,7 @@ export default function Contact() {
                 </div>
                 <div>
                   <span className="font-eyebrow text-[10px] sm:text-[10.5px] uppercase tracking-[0.2em] font-normal text-sage-600 block">Hours</span>
-                  <span className="font-body font-light text-sage-800 text-xs sm:text-sm">Check-in: From 2:00 PM · Check-out: By 10:00 AM</span>
+                  <span className="font-body font-light text-sage-800 text-xs sm:text-sm">Check-in: From 3:30 PM · Check-out: By 9:30 AM</span>
                 </div>
               </div>
 

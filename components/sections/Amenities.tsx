@@ -13,6 +13,9 @@ import {
   CookingPot,
   Wind,
   TreePine,
+  Wifi,
+  Heart,
+  Flame,
 } from "lucide-react";
 import { siteData } from "@/data/siteData";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -30,6 +33,9 @@ const iconMap: Record<string, any> = {
   CookingPot,
   Wind,
   TreePine,
+  Wifi,
+  Heart,
+  Flame,
 };
 
 export default function Amenities() {
@@ -44,7 +50,7 @@ export default function Amenities() {
           badge="Property Appointments"
           title="Comforts designed for"
           highlight="nature living"
-          subtitle="From 45' Smart TV and JBL audio to hot water pressure pump and kitchenette — thoughtful appointments for an effortless retreat."
+          subtitle="From unlimited Starlink Wi-Fi and smart entertainment to couple seating and BBQ facilities — thoughtful comforts for an effortless nature retreat."
         />
 
         {/* Mobile Horizontal Snap Row / Desktop 5-Col Grid */}

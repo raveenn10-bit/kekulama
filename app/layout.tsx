@@ -40,7 +40,7 @@ export const metadata: Metadata = {
     template: "%s | Kekulama Eco Cabana Galle",
   },
   description:
-    "Private A-frame eco cabana in Galle for couples, honeymoon stays and day outs. Tea-hill views, A/C options and direct packages from LKR 6,000.",
+    "Private A-frame eco cabana in Galle for couples, honeymoon stays and day outs. Tea-hill views, A/C options and direct packages from LKR 7,000.",
   keywords: [
     "kekulama eco cabana galle",
     "eco cabana galle",
@@ -161,11 +161,11 @@ const jsonLd = {
       telephone: "+94756657000",
       email: "kekulamaecocabana@gmail.com",
       accommodationCategory: "A-frame Timber Eco Cabana",
-      priceRange: "LKR 6,000 - 25,000",
+      priceRange: "LKR 7,000 - 25,000",
       currenciesAccepted: "USD, EUR, GBP, LKR",
       paymentAccepted: "Cash, Bank Transfer, WhatsApp Direct, Booking.com, Airbnb",
-      checkinTime: "14:00",
-      checkoutTime: "10:00",
+      checkinTime: "15:30",
+      checkoutTime: "09:30",
       petsAllowed: false,
       smokingAllowed: false,
       potentialAction: {
@@ -213,7 +213,7 @@ const jsonLd = {
           {
             "@type": "Offer",
             name: "Day Out Package (Non-A/C)",
-            price: "6000",
+            price: "7000",
             priceCurrency: "LKR",
             description: "Room access, tea garden views, kitchenette access, tea & coffee.",
             url: "https://www.kekulamaecocabanagalle.com/#packages"
@@ -237,7 +237,7 @@ const jsonLd = {
           {
             "@type": "Offer",
             name: "Night Stay Package (A/C)",
-            price: "9000",
+            price: "10000",
             priceCurrency: "LKR",
             description: "Air-conditioned cabana, overnight stay in loft, hot water booster shower, smart TV & kitchenette.",
             url: "https://www.kekulamaecocabanagalle.com/#packages"
@@ -379,7 +379,7 @@ const jsonLd = {
           name: "What are the Day Out and Night Stay package rates in Galle?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "Packages start from LKR 6,000/day for Day Out (Non-A/C), LKR 8,000/day for Day Out (A/C), LKR 8,000/night for Night Stay (Non-A/C), and LKR 9,000/night for Night Stay (A/C)."
+            text: "Day Out packages run from 9:00 AM to 3:00 PM and cost LKR 7,000 (Non-A/C) or LKR 8,000 (A/C). Night Stay costs LKR 8,000 (Non-A/C) or LKR 10,000 (A/C). B/B is LKR 11,000, H/B is LKR 13,000, and F/B is LKR 15,000."
           }
         },
         {
@@ -403,7 +403,7 @@ const jsonLd = {
           name: "What modern amenities are provided in the eco cabana?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "The cabana includes high-speed Wi-Fi, air conditioning, 45-inch Smart TV with Netflix, JBL Bluetooth audio, hot water rain shower with pressure pump, fully equipped kitchenette with refrigerator, and a private tea garden verandah."
+            text: "The cabana includes unlimited Starlink Wi-Fi, air conditioning, a 45-inch Smart TV, JBL audio, hot water with pressure pump, refrigerator, cooker, hair dryer, heater mug, complimentary tea, a special couple seating area, tea-estate views, and an available BBQ facility."
           }
         },
         {
@@ -411,7 +411,7 @@ const jsonLd = {
           name: "What are the check-in and check-out times?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "Check-in is from 2:00 PM (14:00) and check-out is by 10:00 AM (10:00). 24/7 host assistance is available for flexible arrival coordination."
+            text: "Overnight package check-in is from 3:30 PM and check-out is by 9:30 AM. Day Out packages are available from 9:00 AM to 3:00 PM."
           }
         },
         {

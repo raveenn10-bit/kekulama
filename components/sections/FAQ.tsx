@@ -28,7 +28,7 @@ export const faqs: FAQItem[] = [
   {
     question: "What are the Day Out and Night Stay package rates in Galle?",
     answer:
-      "We offer affordable luxury packages tailored for both foreign travelers and local couples:\n• Day Out (Non A/C): LKR 6,000 / day\n• Day Out (A/C): LKR 8,000 / day\n• Night Stay (Non A/C): LKR 8,000 / night\n• Night Stay (A/C): LKR 9,000 / night\nAll packages include full private cabana access, tea garden views, smart TV, hot water shower, and kitchenette facilities.",
+      "We offer private nature packages for couples and travelers:\n• Day Out (Non A/C): LKR 7,000 (9:00 AM–3:00 PM)\n• Day Out (A/C): LKR 8,000 (9:00 AM–3:00 PM)\n• Night Stay (Non A/C): LKR 8,000\n• Night Stay (A/C): LKR 10,000\n• B/B: LKR 11,000\n• H/B: LKR 13,000\n• F/B: LKR 15,000\nOvernight package check-in is 3:30 PM and check-out is 9:30 AM.",
     category: "Booking & Pricing",
   },
   {
@@ -46,13 +46,13 @@ export const faqs: FAQItem[] = [
   {
     question: "What modern amenities are provided in the eco cabana?",
     answer:
-      "Our cabana seamlessly combines rustic nature living with modern luxury comfort: high-speed Wi-Fi, air conditioning & ceiling fans, 45-inch Smart TV with Netflix & YouTube, JBL Bluetooth sound system, hot water rain shower with booster pump, fully equipped kitchenette with refrigerator and gas cooker, dining verandah, and fresh Ceylon tea/coffee.",
+      "Our cabana combines nature with modern comfort: Starlink Wi-Fi with unlimited speed and data, air conditioning, 45-inch Smart TV, JBL sound system, hot water with pressure pump, refrigerator, cooker, hair dryer, heater mug, complimentary tea, a special couple seating area, tea-estate views, and an available BBQ facility.",
     category: "Couples & Amenities",
   },
   {
     question: "What are the check-in and check-out times?",
     answer:
-      "Check-in is from 2:00 PM (14:00) and check-out is by 10:00 AM (10:00). Early check-in or late check-out can often be arranged upon request based on availability. Our hosts provide 24/7 personalized arrival assistance.",
+      "Overnight package check-in is from 3:30 PM and check-out is by 9:30 AM. Day Out packages run from 9:00 AM to 3:00 PM. Any timing changes must be arranged with the host in advance and depend on availability.",
     category: "Booking & Pricing",
   },
   {

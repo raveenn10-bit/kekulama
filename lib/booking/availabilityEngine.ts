@@ -83,10 +83,10 @@ export async function getActiveLocks(roomId: string = "cabana-01"): Promise<Room
 }
 
 export const PACKAGE_RATES_LKR: Record<string, number> = {
-  "Day Out — Non A/C": 6000,
+  "Day Out — Non A/C": 7000,
   "Day Out — A/C": 8000,
   "Night Stay — Non A/C": 8000,
-  "Night Stay — A/C": 9000,
+  "Night Stay — A/C": 10000,
   "Bed & Breakfast (B/B)": 11000,
   "Half Board (H/B)": 13000,
   "Full Board (F/B)": 15000,

@@ -66,14 +66,16 @@ export const siteData: SiteData = {
   packages: [
     {
       name: "Day Out — Non A/C",
-      price: "6,000",
-      unit: "day (room only)",
+      price: "7,000",
+      unit: "day",
+      timing: "9:00 AM – 3:00 PM",
       features: ["Room access", "Tea garden views", "Kitchenette access", "Tea & coffee 🫖"],
     },
     {
       name: "Day Out — A/C",
       price: "8,000",
       unit: "day",
+      timing: "9:00 AM – 3:00 PM",
       features: [
         "Air-conditioned cabana",
         "Garden views & verandah",
@@ -94,7 +96,7 @@ export const siteData: SiteData = {
     },
     {
       name: "Night Stay — A/C",
-      price: "9,000",
+      price: "10,000",
       unit: "night",
       features: [
         "Air-conditioned cabana",
@@ -107,7 +109,7 @@ export const siteData: SiteData = {
       name: "Bed & Breakfast (B/B)",
       price: "11,000",
       unit: "night",
-      timing: "2:00 PM – 10:00 AM",
+      timing: "3:30 PM – 9:30 AM",
       popular: true,
       badgeColor: "mint",
       features: [
@@ -121,7 +123,7 @@ export const siteData: SiteData = {
       name: "Half Board (H/B)",
       price: "13,000",
       unit: "night",
-      timing: "2:00 PM – 10:00 AM",
+      timing: "3:30 PM – 9:30 AM",
       features: [
         "A/C cabana overnight stay",
         "Breakfast + Curated dinner",
@@ -133,7 +135,7 @@ export const siteData: SiteData = {
       name: "Full Board (F/B)",
       price: "15,000",
       unit: "night",
-      timing: "2:00 PM – 10:00 AM",
+      timing: "3:30 PM – 9:30 AM",
       features: [
         "A/C cabana overnight stay",
         "Breakfast, Lunch & Dinner",
@@ -154,6 +156,10 @@ export const siteData: SiteData = {
     { icon: "CookingPot", label: "Cooker", category: "Kitchen" },
     { icon: "Wind", label: "Hair Dryer", category: "Essentials" },
     { icon: "TreePine", label: "Tea Estate View", category: "Nature" },
+    { icon: "Wifi", label: "Starlink Wi-Fi — Unlimited Speed & Data", category: "Connectivity" },
+    { icon: "Coffee", label: "Heater Mug", category: "Refreshment" },
+    { icon: "Heart", label: "Special Couple Seating Area", category: "Couples" },
+    { icon: "Flame", label: "BBQ Facility Available", category: "Experience" },
   ],
 
   gallery: [
@@ -311,8 +317,8 @@ export const siteData: SiteData = {
   },
 
   hours: [
-    { label: "Check-in", time: "From 2:00 PM" },
-    { label: "Check-out", time: "By 10:00 AM" },
+    { label: "Check-in", time: "From 3:30 PM" },
+    { label: "Check-out", time: "By 9:30 AM" },
     { label: "Host Availability", time: "Always available" },
   ],
 };
