@@ -1,37 +1,7 @@
 import type { Metadata } from "next";
-import { Cormorant_Garamond, Marcellus, Plus_Jakarta_Sans, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 import PublicLayoutWrapper from "@/components/navigation/PublicLayoutWrapper";
 import { Analytics } from "@vercel/analytics/next";
-
-const luxuryDisplay = Cormorant_Garamond({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
-  style: ["normal", "italic"],
-  variable: "--font-luxury-display",
-  display: "swap",
-});
-
-const luxuryEyebrow = Marcellus({
-  subsets: ["latin"],
-  weight: ["400"],
-  variable: "--font-luxury-eyebrow",
-  display: "swap",
-});
-
-const luxuryBody = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
-  variable: "--font-luxury-body",
-  display: "swap",
-});
-
-const luxuryMono = Space_Grotesk({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-luxury-mono",
-  display: "swap",
-});
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.kekulamaecocabanagalle.com"),
@@ -443,7 +413,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${luxuryDisplay.variable} ${luxuryEyebrow.variable} ${luxuryBody.variable} ${luxuryMono.variable}`}
+      className="font-ready"
       suppressHydrationWarning
     >
       <head>
@@ -452,6 +422,10 @@ export default function RootLayout({
         <link rel="icon" href="/icon-192.png" sizes="192x192" type="image/png" />
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
         <link rel="manifest" href="/site.webmanifest" />
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=Marcellus&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600&display=swap"
+        />
         
         {/* Geographic & Local Search Meta Tags (GEO) */}
         <meta name="geo.region" content="LK-31" />

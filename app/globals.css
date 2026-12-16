@@ -3,6 +3,13 @@
 @tailwind utilities;
 
 @layer base {
+  :root {
+    --font-luxury-display: "Cormorant Garamond";
+    --font-luxury-eyebrow: "Marcellus";
+    --font-luxury-body: "Plus Jakarta Sans";
+    --font-luxury-mono: "Space Grotesk";
+  }
+
   * {
     box-sizing: border-box;
     border-color: rgba(228, 221, 208, 0.6);
