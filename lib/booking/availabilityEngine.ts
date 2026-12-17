@@ -369,6 +369,7 @@ export async function createReservationAtomic(
  */
 export async function releaseReservationLocks(bookingId: string, roomId = "cabana-01"): Promise<number> {
   let releasedCount = 0;
+  const releaseErrors: string[] = [];
 
   // 1. Supabase PostgreSQL
   try {
@@ -379,12 +380,18 @@ export async function releaseReservationLocks(bookingId: string, roomId = "caban
         .eq("booking_id", bookingId)
         .select();
 
-      if (!error && data) {
+      if (error) {
+        throw new Error(error.message);
+      }
+
+      if (data) {
         releasedCount = data.length;
       }
     }
   } catch (err: any) {
-    console.warn("[LOCK RELEASE SB WARNING]", err?.message);
+    const message = `Supabase: ${err?.message || "unknown error"}`;
+    releaseErrors.push(message);
+    console.error("[LOCK RELEASE SB ERROR]", message);
   }
 
   // 2. Cloud Firestore
@@ -403,9 +410,15 @@ export async function releaseReservationLocks(bookingId: string, roomId = "caban
           releasedCount = locksSnap.size;
         }
       }
-    } catch (err) {
-      console.warn(`[LOCK RELEASE FIRESTORE WARNING] Failed for ${bookingId}:`, err);
+    } catch (err: any) {
+      const message = `Firestore: ${err?.message || "unknown error"}`;
+      releaseErrors.push(message);
+      console.error(`[LOCK RELEASE FIRESTORE ERROR] Failed for ${bookingId}:`, message);
     }
+  }
+
+  if (releaseErrors.length > 0) {
+    throw new Error(`Booking was cancelled, but calendar release failed. ${releaseErrors.join("; ")}`);
   }
 
   await logAuditEvent({
