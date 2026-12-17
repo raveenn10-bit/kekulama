@@ -1,6 +1,11 @@
 import { NextRequest, NextResponse } from "next/server";
-import { requireStaffOrOwner, requireOwner } from "@/lib/security/authBridge";
-import { adminDb, logAuditEvent } from "@/lib/firebase/admin";
+import { requireStaffOrOwner } from "@/lib/security/authBridge";
+import {
+  adminDb,
+  isFirebaseAdminConfigured,
+  logAuditEvent,
+} from "@/lib/firebase/admin";
+import { isSupabaseConfigured, supabaseAdmin } from "@/lib/supabase/admin";
 import { releaseReservationLocks } from "@/lib/booking/availabilityEngine";
 import { BookingStatus } from "@/types/booking";
 import { AuditAction } from "@/types/admin";
@@ -40,54 +45,66 @@ export async function POST(req: NextRequest) {
     const nowIso = new Date().toISOString();
     let guestName = "Guest";
     let roomId = "cabana-01";
-
-    if (status === "cancelled") {
-      await releaseReservationLocks(bookingId, roomId);
-    }
+    const configuredStores: string[] = [];
+    const updatedStores: string[] = [];
+    const syncErrors: string[] = [];
 
     // 1. Tier 1: Supabase PostgreSQL (Global persistent store)
-    try {
-      const { supabaseAdmin, isSupabaseConfigured } = await import("@/lib/supabase/admin");
-      if (isSupabaseConfigured()) {
-        const { data: bData } = await supabaseAdmin
+    if (isSupabaseConfigured()) {
+      configuredStores.push("Supabase");
+      try {
+        const { data: bData, error: sbReadErr } = await supabaseAdmin
           .from("bookings")
           .select("guest_name, room_id, notes")
           .eq("id", bookingId)
           .maybeSingle();
 
+        if (sbReadErr) {
+          throw new Error(`read failed: ${sbReadErr.message}`);
+        }
+
         if (bData) {
           guestName = bData.guest_name || guestName;
           roomId = bData.room_id || roomId;
+
+          const sbPayload: Record<string, any> = {
+            status,
+            updated_at: nowIso,
+          };
+
+          if (status === "cancelled" && cancelReason) {
+            sbPayload.notes = bData.notes
+              ? `${bData.notes}\n[Cancelled]: ${cancelReason}`
+              : `Cancelled: ${cancelReason}`;
+          }
+
+          // Returning the row makes a zero-row update distinguishable from success.
+          const { data: updatedBooking, error: sbUpdateErr } = await supabaseAdmin
+            .from("bookings")
+            .update(sbPayload)
+            .eq("id", bookingId)
+            .select("id, status")
+            .maybeSingle();
+
+          if (sbUpdateErr) {
+            throw new Error(`update failed: ${sbUpdateErr.message}`);
+          }
+          if (!updatedBooking || updatedBooking.status !== status) {
+            throw new Error("update could not be verified");
+          }
+
+          updatedStores.push("Supabase");
         }
-
-        const sbPayload: Record<string, any> = {
-          status,
-          updated_at: nowIso,
-        };
-
-        if (status === "cancelled" && cancelReason) {
-          sbPayload.notes = bData?.notes
-            ? `${bData.notes}\n[Cancelled]: ${cancelReason}`
-            : `Cancelled: ${cancelReason}`;
-        }
-
-        const { error: sbUpdateErr } = await supabaseAdmin
-          .from("bookings")
-          .update(sbPayload)
-          .eq("id", bookingId);
-
-        if (sbUpdateErr) {
-          console.error("[RESERVATION STATUS SB UPDATE ERROR]", sbUpdateErr.message);
-          throw new Error(sbUpdateErr.message);
-        }
+      } catch (sbErr: any) {
+        const message = `Supabase: ${sbErr?.message || "unknown error"}`;
+        syncErrors.push(message);
+        console.error("[RESERVATION STATUS SB ERROR]", message);
       }
-    } catch (sbErr: any) {
-      console.warn("[RESERVATION STATUS SB WARNING]", sbErr?.message);
     }
 
     // 2. Tier 2: Cloud Firestore (if configured)
-    const { isFirebaseAdminConfigured } = await import("@/lib/firebase/admin");
     if (isFirebaseAdminConfigured()) {
+      configuredStores.push("Firestore");
       try {
         const bookingRef = adminDb.collection("bookings").doc(bookingId);
         const bookingSnap = await bookingRef.get();
@@ -106,6 +123,13 @@ export async function POST(req: NextRequest) {
           }
           await bookingRef.update(fbUpdate);
 
+          const verifiedSnap = await bookingRef.get();
+          if (!verifiedSnap.exists || verifiedSnap.data()?.status !== status) {
+            throw new Error("update could not be verified");
+          }
+
+          updatedStores.push("Firestore");
+
           if (status === "confirmed") {
             const locksSnap = await adminDb
               .collection("room_calendar_locks")
@@ -120,8 +144,30 @@ export async function POST(req: NextRequest) {
           }
         }
       } catch (fbErr: any) {
-        console.warn("[RESERVATION STATUS FIRESTORE WARNING]", fbErr?.message);
+        const message = `Firestore: ${fbErr?.message || "unknown error"}`;
+        syncErrors.push(message);
+        console.error("[RESERVATION STATUS FIRESTORE ERROR]", message);
       }
+    }
+
+    if (configuredStores.length === 0) {
+      throw new Error("No booking database is configured.");
+    }
+
+    if (syncErrors.length > 0) {
+      throw new Error(`Booking status database sync failed. ${syncErrors.join("; ")}`);
+    }
+
+    if (updatedStores.length === 0) {
+      return NextResponse.json(
+        { error: `Booking #${bookingId} was not found in the booking database.` },
+        { status: 404 }
+      );
+    }
+
+    // Only free the dates after the cancelled status is durably stored.
+    if (status === "cancelled") {
+      await releaseReservationLocks(bookingId, roomId);
     }
 
     if (status === "cancelled") {
@@ -163,6 +209,7 @@ export async function POST(req: NextRequest) {
       success: true,
       bookingId,
       status,
+      syncedStores: updatedStores,
       message: `Booking #${bookingId} status updated to ${status}.`,
     });
   } catch (err: any) {
