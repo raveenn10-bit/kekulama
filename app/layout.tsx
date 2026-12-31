@@ -460,6 +460,8 @@ export default function RootLayout({
       <body className="font-body antialiased bg-eucalyptus-50 text-sage-900 overflow-x-hidden selection:bg-mint-200 selection:text-forest-dark">
         <PublicLayoutWrapper>{children}</PublicLayoutWrapper>
         <Analytics />
+        {/* New Year 2027 fireworks: 1 Jan 2027, 00:00 to 18:00 only. */}
+        <script async src="/newyear-2027.js" data-tz="+05:30" data-colors="#ffd98a,#5ee6a8,#8fe3c4,#ff8fa0,#4cc9f0" />
       </body>
     </html>
   );
