@@ -83,6 +83,30 @@ const PACKAGE_OPTIONS = [
     tag: "Day Retreat",
     desc: "Private day access (9:00 AM - 3:00 PM), verandah views, tea garden strolls, and kitchenette use",
   },
+  {
+    name: "Honeymoon Escape — Without Meals",
+    rateLkr: 20000,
+    tag: "Honeymoon",
+    desc: "Private romantic stay with wine, fruit basket and room decoration. Meals not included",
+  },
+  {
+    name: "Honeymoon Escape — With Meals",
+    rateLkr: 25000,
+    tag: "Honeymoon",
+    desc: "Private romantic stay with meals, wine, fruit basket and room decoration",
+  },
+  {
+    name: "Honeymoon Night Escape — A/C",
+    rateLkr: 10000,
+    tag: "Couples",
+    desc: "Overnight A/C stay for two with unlimited tea and coffee (3:30 PM - 9:30 AM)",
+  },
+  {
+    name: "Couple Day Escape — A/C",
+    rateLkr: 8000,
+    tag: "Couples",
+    desc: "Private A/C day stay for two with unlimited tea and coffee (9:00 AM - 3:00 PM)",
+  },
 ];
 
 const CURRENCY_RATES = {
@@ -113,9 +137,11 @@ function DirectBookingContent() {
     return parsed > 0 && parsed <= 6 ? parsed : 2;
   });
   const [children, setChildren] = useState<number>(0);
-  const [packagePlan, setPackagePlan] = useState<string>(
-    searchParams.get("package") || "Bed & Breakfast (B/B)"
-  );
+  const [packagePlan, setPackagePlan] = useState<string>(() => {
+    const requested = searchParams.get("package");
+    // An unknown name must not show one package with another package's price
+    return PACKAGE_OPTIONS.some((p) => p.name === requested) ? requested! : "Bed & Breakfast (B/B)";
+  });
 
   // Availability state
   const [lockedDates, setLockedDates] = useState<string[]>([]);

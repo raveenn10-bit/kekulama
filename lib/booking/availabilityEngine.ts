@@ -90,6 +90,10 @@ export const PACKAGE_RATES_LKR: Record<string, number> = {
   "Bed & Breakfast (B/B)": 11000,
   "Half Board (H/B)": 13000,
   "Full Board (F/B)": 15000,
+  "Couple Day Escape — A/C": 8000,
+  "Honeymoon Night Escape — A/C": 10000,
+  "Honeymoon Escape — Without Meals": 20000,
+  "Honeymoon Escape — With Meals": 25000,
 };
 
 export interface ReservationParams {
