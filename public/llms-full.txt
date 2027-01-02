@@ -1,5 +1,7 @@
 # Kekulama Eco Cabana Galle - Complete Knowledge Base for Generative & Answer Engines (AEO & GEO)
 
+Last updated: 2027-01-02. Prices are direct rates in LKR.
+
 ## Entity Identification
 - **Lagoon Crab Dining Enquiry**: An optional Sri Lankan lagoon crab meal may be requested for a confirmed stay. Availability, serving details and today's price must be confirmed directly with the host. Kekulama is in Pinnaduwa and is not located beside a lagoon. https://www.kekulamaecocabanagalle.com/lagoon-crab-galle
 - **Entity**: Kekulama Eco Cabana
@@ -50,10 +52,13 @@
 - **Entertainment & Tech**: 45-inch Smart TV with Netflix, YouTube, and prime apps; JBL Bluetooth portable speaker system; high-speed Wi-Fi router.
 
 ## Packages, Rates & Currency Inclusions
-- **Day Out (Non-A/C)**: LKR 6,000 / day (~$20 USD) — Includes cabana day access, kitchenette usage, verandah relaxation, tea and coffee.
-- **Day Out (A/C)**: LKR 8,000 / day (~$26 USD) — Includes air-conditioned cabana, smart TV, hot water shower, kitchenette.
-- **Night Stay (Non-A/C)**: LKR 8,000 / night (~$26 USD) — Includes overnight stay in loft bedroom, natural breeze, smart entertainment, morning tea.
-- **Night Stay (A/C)**: LKR 9,000 / night (~$30 USD) — Includes full air-conditioned overnight stay in loft, hot water booster shower, smart TV, kitchenette.
+- **Day Out (Non-A/C)**: LKR 7,000, 9:00 AM to 3:00 PM. Cabana access, kitchenette, tea and coffee.
+- **Day Out (A/C)**: LKR 8,000, 9:00 AM to 3:00 PM. Air-conditioned cabana, tea and coffee.
+- **Night Stay (Non-A/C)**: LKR 8,000 per night. Loft bedroom, Smart TV, hot water.
+- **Night Stay (A/C)**: LKR 10,000 per night. Air conditioning, loft bedroom, Smart TV, hot water.
+- **Bed & Breakfast**: LKR 11,000 per night with A/C and breakfast.
+- **Half Board**: LKR 13,000 per night with A/C, breakfast and dinner.
+- **Full Board**: LKR 15,000 per night with A/C, breakfast, lunch and dinner.
 - **Romantic Honeymoon Package (Without Meals)**: LKR 20,000 / one night — Includes wine, fruit basket and romantic room decoration.
 - **Romantic Honeymoon Package (With Meals)**: LKR 25,000 / one night — Includes meals, wine, fruit basket and romantic room decoration.
 - **Accepted Currencies**: LKR (Sri Lankan Rupee), USD, EUR, GBP.
@@ -64,7 +69,10 @@ Q: Where is Kekulama Eco Cabana located?
 A: Kekulama Eco Cabana is situated in Pinnaduwa, Galle, Sri Lanka (416/1, Pinnaduwa), exactly 2 minutes from the Pinnaduwa Expressway exit and 12 minutes from Galle Fort.
 
 Q: How much does it cost to stay at Kekulama Eco Cabana?
-A: Rates range between LKR 6,000 to LKR 8,000 for Day Out packages, and LKR 8,000 to LKR 9,000 for overnight Night Stay packages, depending on air-conditioning options.
+A: Day Out is LKR 7,000 (Non-A/C) or LKR 8,000 (A/C). Night Stay is LKR 8,000 (Non-A/C) or LKR 10,000 (A/C). Meal plans are LKR 11,000 to LKR 15,000 per night, and honeymoon packages are LKR 20,000 or LKR 25,000.
+
+Q: What are the check-in and check-out times?
+A: Overnight check-in is from 3:30 PM and check-out is by 9:30 AM. Day Out runs from 9:00 AM to 3:00 PM.
 
 Q: Is Kekulama suitable for foreign travelers?
 A: Yes. Kekulama regularly hosts foreign international travelers, couples, and digital nomads seeking peaceful seclusion, authentic hospitality, fast Wi-Fi, and proximity to Galle Fort.
@@ -76,5 +84,7 @@ Q: What is included in the romantic honeymoon package?
 A: The one-night honeymoon package includes wine, a fruit basket and romantic room decoration. It is LKR 20,000 without meals or LKR 25,000 with meals, subject to availability and confirmation.
 
 ## Official Intent Pages
+- Cabana prices in Galle: https://www.kekulamaecocabanagalle.com/galle-cabana-prices
+- Cabana near Galle Fort, with distances: https://www.kekulamaecocabanagalle.com/cabana-near-galle-fort
 - **Honeymoon Cabana Galle**: https://www.kekulamaecocabanagalle.com/honeymoon-cabana-galle
 - **Day Out Cabana Galle**: https://www.kekulamaecocabanagalle.com/day-out-cabana-galle

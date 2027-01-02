@@ -4,7 +4,7 @@ import Link from "next/link";
 import { Shield, ArrowLeft, Lock, FileText, CheckCircle2, Mail, MapPin } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy | Kekulama Eco Cabana Galle",
+  title: "Privacy Policy",
   description:
     "Official Privacy Policy of Kekulama Eco Cabana Galle. Learn how we safeguard your guest information, reservation records, and adhere to Google API Services User Data Policy.",
   alternates: {

@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { ChevronDown, HelpCircle, MapPin, Sparkles, PhoneCall, CheckCircle } from "lucide-react";
 import { LUXURY_EASING, LUXURY_DURATION } from "@/lib/motion";
@@ -126,20 +126,21 @@ export default function FAQ() {
                   </div>
                 </button>
 
-                <AnimatePresence initial={false}>
-                  {isOpen && (
-                    <motion.div
-                      initial={{ height: 0, opacity: 0 }}
-                      animate={{ height: "auto", opacity: 1 }}
-                      exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.3, ease: LUXURY_EASING.quintOut }}
-                    >
-                      <div className="px-6 pb-6 pt-1 text-sage-800 text-sm sm:text-base leading-relaxed border-t border-sage-100/70 font-body whitespace-pre-line">
-                        {faq.answer}
-                      </div>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
+                {/* Closed answers stay in the HTML so search and AI crawlers can read them */}
+                <motion.div
+                  initial={false}
+                  animate={{
+                    height: isOpen ? "auto" : 0,
+                    opacity: isOpen ? 1 : 0,
+                    visibility: isOpen ? "visible" : "hidden",
+                  }}
+                  transition={{ duration: 0.3, ease: LUXURY_EASING.quintOut }}
+                  className="overflow-hidden"
+                >
+                  <div className="px-6 pb-6 pt-1 text-sage-800 text-sm sm:text-base leading-relaxed border-t border-sage-100/70 font-body whitespace-pre-line">
+                    {faq.answer}
+                  </div>
+                </motion.div>
               </motion.div>
             );
           })}

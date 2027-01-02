@@ -16,7 +16,9 @@ export default function PublicLayoutWrapper({ children }: PublicLayoutWrapperPro
   const isSeoLandingPage =
     pathname === "/honeymoon-cabana-galle" ||
     pathname === "/day-out-cabana-galle" ||
-    pathname === "/lagoon-crab-galle";
+    pathname === "/lagoon-crab-galle" ||
+    pathname === "/galle-cabana-prices" ||
+    pathname === "/cabana-near-galle-fort";
 
   if (isAdminOrGuest) {
     return <>{children}</>;

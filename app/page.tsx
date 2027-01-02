@@ -1,5 +1,6 @@
 import dynamic from "next/dynamic";
 import Hero from "@/components/sections/Hero";
+import { homeJsonLd } from "@/lib/seo/homeSchema";
 import About from "@/components/sections/About";
 import Packages from "@/components/sections/Packages";
 
@@ -34,6 +35,10 @@ const Contact = dynamic(() => import("@/components/sections/Contact"));
 export default function Home() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(homeJsonLd) }}
+      />
       <DynamicSky />
       <AmbientAudioPlayer />
       <Hero />

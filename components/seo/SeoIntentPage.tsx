@@ -31,6 +31,7 @@ interface SeoIntentPageProps {
   faqs: SeoFaq[];
   relatedHref: string;
   relatedLabel: string;
+  table?: { heading: string; note?: string; columns: string[]; rows: string[][] };
 }
 
 export default function SeoIntentPage({
@@ -49,6 +50,7 @@ export default function SeoIntentPage({
   faqs,
   relatedHref,
   relatedLabel,
+  table,
 }: SeoIntentPageProps) {
   const whatsappText = `Hello Kekulama Eco Cabana, I'd like to check availability for ${packageName}.`;
 
@@ -167,6 +169,39 @@ export default function SeoIntentPage({
           </div>
         </div>
       </section>
+
+      {table && (
+        <section className="pb-14 sm:pb-20">
+          <div className="container-custom">
+            <h2 className="font-display text-3xl font-medium text-forest sm:text-4xl">{table.heading}</h2>
+            <div className="mt-6 overflow-x-auto rounded-2xl border border-sage-200 bg-white">
+              <table className="w-full text-left font-body text-sm text-sage-700">
+                <thead className="bg-mint-50 text-forest">
+                  <tr>
+                    {table.columns.map((c) => (
+                      <th key={c} scope="col" className="px-4 py-3 font-semibold">{c}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {table.rows.map((row) => (
+                    <tr key={row[0]} className="border-t border-sage-100">
+                      {row.map((cell, i) =>
+                        i === 0 ? (
+                          <th key={i} scope="row" className="px-4 py-3 font-semibold text-forest">{cell}</th>
+                        ) : (
+                          <td key={i} className="px-4 py-3">{cell}</td>
+                        )
+                      )}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            {table.note && <p className="mt-3 text-sm leading-7 text-sage-700">{table.note}</p>}
+          </div>
+        </section>
+      )}
 
       <section className="border-y border-sage-200/80 bg-white/70 py-14 sm:py-20">
         <div className="container-custom">

@@ -4,7 +4,7 @@ import Link from "next/link";
 import { Scale, ArrowLeft, Clock, ShieldAlert, Sparkles, Mail, MapPin } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Terms of Service | Kekulama Eco Cabana Galle",
+  title: "Terms of Service",
   description:
     "Official Terms of Service and Guest Booking Conditions for Kekulama Eco Cabana Galle, Sri Lanka. Learn about our check-in, reservation, and sanctuary guidelines.",
   alternates: {

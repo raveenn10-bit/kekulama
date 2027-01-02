@@ -186,7 +186,7 @@ export function Footer({ showPhotoStrip = true }: FooterProps) {
           {nav.map((item) => (
             <Link
               key={item.href}
-              href={item.href}
+              href={item.href.startsWith("#") ? `/${item.href}` : item.href}
               className="hover:text-mint-600 transition-colors py-1 px-1.5"
             >
               {item.label || item.name}
@@ -204,6 +204,8 @@ export function Footer({ showPhotoStrip = true }: FooterProps) {
           >
             Couple Day Out
           </Link>
+          <Link href="/galle-cabana-prices" className="hover:text-mint-600 transition-colors py-1 px-1.5">Cabana Prices</Link>
+          <Link href="/cabana-near-galle-fort" className="hover:text-mint-600 transition-colors py-1 px-1.5">Near Galle Fort</Link>
           <Link href="/lagoon-crab-galle" className="hover:text-mint-600 transition-colors py-1 px-1.5">Lagoon Crab Galle</Link>
         </nav>
 
